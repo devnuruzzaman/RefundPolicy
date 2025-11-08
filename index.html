@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Refund Policy | Amazon Agent - Md Nuruzzaman</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f8f9fa; color: #212529; }
+    .hero { background: linear-gradient(90deg,#0d6efd33,#6f42c133); border-radius: .5rem; }
+    .brand { font-weight:700; letter-spacing:.2px; }
+    .card { box-shadow: 0 6px 18px rgba(16,24,40,0.06); }
+    footer { font-size: .9rem; color:#6c757d; }
+
+    /* Print Styles */
+    @media print {
+      body { background: white; color: black; }
+      .btn { display: none !important; } /* hide buttons */
+      .card { box-shadow: none; border: none; }
+      footer { position: fixed; bottom: 0; width: 100%; text-align: center; font-size: 0.85rem; }
+      @page { margin: 40pt; }
+      h1, h2, h3, h4, h5, h6 { color: black; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-5">
+    <div class="row mb-4">
+      <div class="col-12">
+        <div class="p-4 hero card">
+          <div class="d-flex align-items-center gap-3">
+            <div class="flex-grow-1">
+              <h1 class="h4 mb-1 brand">Refund Policy</h1>
+              <p class="small-muted mb-0">Md Nuruzzaman — Amazon Business Agent | Telegram & Facebook Client Services</p>
+            </div>
+            <div>
+              <button class="btn btn-outline-primary me-2" id="printBtn">Print</button>
+              <button class="btn btn-primary" id="downloadBtn">Download PDF</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-12">
+        <div class="card p-4" id="policyContent">
+          <div class="mb-3">
+            <p class="mt-3 mb-0 small-muted">This policy explains how refunds are processed after reviews.</p>
+          </div>
+
+          <div class="accordion mt-3" id="policyAccordion">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingRefund">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseRefund">
+                  Refund Policy
+                </button>
+              </h2>
+              <div id="collapseRefund" class="accordion-collapse collapse show" data-bs-parent="#policyAccordion">
+                <div class="accordion-body">
+                  <p><strong>How it works:</strong></p>
+                  <ol>
+                    <li>The buyer places an order through you and provides the order statement and their PayPal/Gmail account details.</li>
+                    <li>After receiving the product, the buyer will leave a review within 4–5 days.</li>
+                    <li>After leaving the review, the buyer will send you a <strong>screenshot or Gmail screenshot</strong> as proof.</li>
+                    <li>The refund will be processed <strong>within 24–72 hours</strong> after the review goes live.</li>
+                  </ol>
+                  <p><strong>Terms & Conditions:</strong></p>
+                  <ul>
+                    <li>Refunds will only be provided for products ordered through you and with verified reviews.</li>
+                    <li>Refunds will not be issued for unverified or fake reviews.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="mt-5 text-center">
+      <p>© <strong>Md Nuruzzaman</strong> — Amazon Business Agent. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <!-- jsPDF Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const { jsPDF } = window.jspdf;
+
+    // Print Button
+    document.getElementById('printBtn').addEventListener('click', function(){
+      window.print();
+    });
+
+    // Download PDF Button
+    document.getElementById('downloadBtn').addEventListener('click', function(){
+      const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+      const content = document.getElementById('policyContent').innerText;
+      const pageHeight = doc.internal.pageSize.height;
+      let y = 60;
+      const leftMargin = 40;
+      const rightMargin = 40;
+      const lineHeight = 16;
+      const lines = doc.splitTextToSize(content, doc.internal.pageSize.width - leftMargin - rightMargin);
+
+      const addHeader = () => {
+        doc.setFontSize(16);
+        doc.setFont("helvetica", "bold");
+        doc.text("Refund Policy | Md Nuruzzaman", doc.internal.pageSize.width / 2, 30, { align: 'center' });
+        doc.setFontSize(10);
+        doc.setFont("helvetica", "normal");
+        doc.text("Amazon Business Agent", doc.internal.pageSize.width / 2, 45, { align: 'center' });
+        doc.line(leftMargin, 50, doc.internal.pageSize.width - rightMargin, 50);
+      };
+
+      const addFooter = (pageNumber) => {
+        doc.setFontSize(10);
+        doc.setFont("helvetica", "normal");
+        doc.text(`© Md Nuruzzaman — Page ${pageNumber}`, doc.internal.pageSize.width / 2, pageHeight - 20, { align: 'center' });
+      };
+
+      let pageNumber = 1;
+      addHeader();
+      for (let i = 0; i < lines.length; i++) {
+        if (y + lineHeight > pageHeight - 40) {
+          addFooter(pageNumber);
+          doc.addPage();
+          pageNumber++;
+          y = 60;
+          addHeader();
+        }
+        doc.text(lines[i], leftMargin, y);
+        y += lineHeight;
+      }
+      addFooter(pageNumber);
+      doc.save('refund-policy-nuruzzaman.pdf');
+    });
+  </script>
+</body>
+</html>
